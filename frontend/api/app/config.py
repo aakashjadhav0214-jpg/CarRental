@@ -22,5 +22,9 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-if settings.DATABASE_URL and settings.DATABASE_URL.startswith("postgres://"):
-    settings.DATABASE_URL = settings.DATABASE_URL.replace("postgres://", "postgresql://", 1)
+# Pin the Postgres driver to psycopg2 (the one in requirements.txt). SQLAlchemy 2.1+
+# maps a bare postgresql:// URL to psycopg v3, which is not installed and crashes startup.
+for _prefix in ("postgres://", "postgresql://"):
+    if settings.DATABASE_URL and settings.DATABASE_URL.startswith(_prefix):
+        settings.DATABASE_URL = "postgresql+psycopg2://" + settings.DATABASE_URL[len(_prefix):]
+        break
