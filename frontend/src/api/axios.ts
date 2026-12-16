@@ -21,8 +21,11 @@ const api = axios.create({
 // Add a request interceptor to attach the JWT token
 api.interceptors.request.use(
   (config) => {
+    // Keep an Authorization header the caller set explicitly (e.g. the fresh token
+    // right after login); only fall back to the stored token. Otherwise a stale
+    // token from an earlier session would replace it.
     const token = localStorage.getItem('token');
-    if (token) {
+    if (token && !config.headers.Authorization) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
