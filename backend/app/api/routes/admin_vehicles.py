@@ -33,6 +33,14 @@ def create_vehicle(
     if existing:
         raise HTTPException(status_code=400, detail="Vehicle with this registration number already exists")
     
+    km_limit = vehicle_in.km_limit
+    if km_limit is None:
+        km_limit = 150 if vehicle_in.category in ["Bikes", "Mopeds/Scooters"] else 300
+
+    extra_km_charge = vehicle_in.extra_km_charge
+    if extra_km_charge is None:
+        extra_km_charge = 5.0 if vehicle_in.category == "Mopeds/Scooters" else (8.0 if vehicle_in.category == "Bikes" else 10.0)
+
     # Create Vehicle
     db_vehicle = Vehicle(
         category=vehicle_in.category,
@@ -49,6 +57,8 @@ def create_vehicle(
         hourly_price=vehicle_in.hourly_price,
         daily_price=vehicle_in.daily_price,
         security_deposit=vehicle_in.security_deposit,
+        km_limit=km_limit,
+        extra_km_charge=extra_km_charge,
         status=vehicle_in.status
     )
     db.add(db_vehicle)

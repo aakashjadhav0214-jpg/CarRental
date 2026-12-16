@@ -193,7 +193,7 @@ export const Home = () => {
   const faqs = [
     {
       q: 'What is the daily kilometer limit for self-drive vehicles?',
-      a: 'We offer a generous daily limit of 300 km per rental day. Any additional distance driven beyond this allowance is charged at a minimal flat rate of ₹12 to ₹15 per km depending on vehicle category.'
+      a: 'We offer a generous daily allowance of 300 km/day for cars and 150 km/day for two-wheelers (motorbikes and scooters). Any additional distance driven beyond this allowance is charged at a minimal flat rate depending on the vehicle category.'
     },
     {
       q: 'What is the damage and insurance policy for vehicles?',
@@ -489,7 +489,7 @@ export const Home = () => {
                         {vehicle.category}
                       </span>
                       <span className="absolute bottom-3 left-3 bg-emerald-700 text-white px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1 shadow-xs">
-                        <CheckCircle2 size={11} /> 300 km/day Free
+                        <CheckCircle2 size={11} /> {vehicle.category === 'Cars' ? '300 km/day Free' : '150 km/day Free'}
                       </span>
                     </div>
 
@@ -570,7 +570,7 @@ export const Home = () => {
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold mt-4 mb-3">Find. Reserve. Ride.</h3>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                  Browse through cars, motorbikes and scooters. Transparent per-day pricing, 300 km daily allowance, paperless booking, and instant payment confirmation.
+                  Browse through cars, motorbikes and scooters. Transparent per-day pricing, generous daily km allowance (300 km for cars, 150 km for two-wheelers), paperless booking, and instant payment confirmation.
                 </p>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
                   <li className="flex items-center gap-2">
@@ -605,7 +605,7 @@ export const Home = () => {
                 </p>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-emerald-400" /> Generous 300 km daily limit included
+                    <CheckCircle2 size={16} className="text-emerald-400" /> Generous daily km limits (300 km for cars, 150 km for 2-wheelers)
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-emerald-400" /> Quick handover at Hassan branch

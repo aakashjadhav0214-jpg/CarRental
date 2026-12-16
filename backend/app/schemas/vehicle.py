@@ -30,8 +30,8 @@ class VehicleBase(BaseModel):
     features: Optional[str] = None
     daily_price: float
     security_deposit: float
-    km_limit: Optional[int] = 300
-    extra_km_charge: Optional[float] = 10.0
+    km_limit: Optional[int] = None
+    extra_km_charge: Optional[float] = None
     status: str = "AVAILABLE"
 
 class VehicleCreate(VehicleBase):
@@ -52,6 +52,8 @@ class VehicleUpdate(BaseModel):
     hourly_price: Optional[float] = None
     daily_price: Optional[float] = None
     security_deposit: Optional[float] = None
+    km_limit: Optional[int] = None
+    extra_km_charge: Optional[float] = None
     status: Optional[str] = None
     images: Optional[List[VehicleImageCreate]] = None
 

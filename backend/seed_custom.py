@@ -159,6 +159,8 @@ def seed_vehicles():
                 features=v_data["features"],
                 daily_price=v_data["daily_price"],
                 security_deposit=v_data["security_deposit"],
+                km_limit=150 if v_data["category"] in ["Bikes", "Mopeds/Scooters"] else 300,
+                extra_km_charge=5.0 if v_data["category"] == "Mopeds/Scooters" else (8.0 if v_data["category"] == "Bikes" else 10.0),
                 status="AVAILABLE"
             )
             db.add(vehicle)

@@ -12,10 +12,16 @@ if settings.DATABASE_URL.startswith("sqlite"):
         pool_pre_ping=True
     )
 else:
-    engine = create_engine(
-        settings.DATABASE_URL,
-        pool_pre_ping=True
-    )
+    # Postgres (e.g. Neon). Neon closes idle connections, so recycle them and
+    # check before use; on Vercel each invocation is short-lived, so skip pooling.
+    import os
+    from sqlalchemy.pool import NullPool
+    pg_kwargs = {"pool_pre_ping": True}
+    if os.getenv("VERCEL"):
+        pg_kwargs["poolclass"] = NullPool
+    else:
+        pg_kwargs.update(pool_size=5, max_overflow=5, pool_recycle=300)
+    engine = create_engine(settings.DATABASE_URL, **pg_kwargs)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

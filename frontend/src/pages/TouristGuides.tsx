@@ -153,7 +153,7 @@ export const TouristGuides = () => {
         <div className="mt-16 rounded-3xl bg-slate-900 text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-xl">
           <div className="max-w-2xl mx-auto space-y-4 relative z-10">
             <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Hassan Branch Pickup &bull; 300 KM/Day Free
+              Hassan Branch Pickup &bull; Free Daily KM (300 KM Cars / 150 KM 2-Wheelers)
             </span>
             <h2 className="text-3xl sm:text-4xl font-black">Ready for Your Karnataka Road Trip?</h2>
             <p className="text-sm text-slate-300">

@@ -248,6 +248,8 @@ export const DEFAULT_VEHICLES = [
     "features": "Liquid Cooled Engine, Dual Channel ABS, Perimeter Frame, Gear Position Indicator",
     "daily_price": 1500,
     "security_deposit": 1500,
+    "km_limit": 150,
+    "extra_km_charge": 8,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/ns.webp", "is_primary": true }]
   },
@@ -266,6 +268,8 @@ export const DEFAULT_VEHICLES = [
     "features": "Long Travel Suspension, Spoke Wheels, Bluetooth Navigation, Rally Ergonomics",
     "daily_price": 1500,
     "security_deposit": 1500,
+    "km_limit": 150,
+    "extra_km_charge": 8,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/xpulse.jpg", "is_primary": true }]
   },
@@ -284,6 +288,8 @@ export const DEFAULT_VEHICLES = [
     "features": "eSP Engine Tech, Telescopic Suspension, External Fuel Fill, Engine Start/Stop",
     "daily_price": 800,
     "security_deposit": 1000,
+    "km_limit": 150,
+    "extra_km_charge": 5,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/activa.webp", "is_primary": true }]
   },
@@ -302,6 +308,8 @@ export const DEFAULT_VEHICLES = [
     "features": "Front Fuel Fill, 33L Storage, Semi-Digital Speedometer, USB Mobile Charger",
     "daily_price": 800,
     "security_deposit": 1000,
+    "km_limit": 150,
+    "extra_km_charge": 5,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/jupiter.jpg", "is_primary": true }]
   },
@@ -320,6 +328,8 @@ export const DEFAULT_VEHICLES = [
     "features": "Retro Chrome Mirrors, Bluetooth Digital Cluster, LED Headlamp, Front Pocket",
     "daily_price": 800,
     "security_deposit": 1000,
+    "km_limit": 150,
+    "extra_km_charge": 5,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/access.jpg", "is_primary": true }]
   },
@@ -338,6 +348,8 @@ export const DEFAULT_VEHICLES = [
     "features": "Sporty Body Graphics, LED Headlamp, Digital Meter, Combi Brake System",
     "daily_price": 800,
     "security_deposit": 1000,
+    "km_limit": 150,
+    "extra_km_charge": 5,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/dio.jpg", "is_primary": true }]
   },
@@ -356,7 +368,30 @@ export const DEFAULT_VEHICLES = [
     "features": "Maxi Scooter Footboards, Windscreen, Glovebox with USB, Shutter Key Lock",
     "daily_price": 800,
     "security_deposit": 1000,
+    "km_limit": 150,
+    "extra_km_charge": 5,
     "status": "AVAILABLE",
     "images": [{ "image_url": "/uploads/burgman.jpg", "is_primary": true }]
   }
 ];
+
+export const getVehicleKmLimit = (category?: string, kmLimit?: number | null): number => {
+  if (category === 'Cars') {
+    return kmLimit || 300;
+  }
+  if (kmLimit && kmLimit !== 300) {
+    return kmLimit;
+  }
+  return 150;
+};
+
+export const getVehicleExtraKmCharge = (category?: string, extraCharge?: number | null): number => {
+  if (category === 'Mopeds/Scooters') {
+    return (extraCharge && extraCharge !== 10) ? extraCharge : 5;
+  }
+  if (category === 'Bikes') {
+    return (extraCharge && extraCharge !== 10) ? extraCharge : 8;
+  }
+  return extraCharge || 10;
+};
+

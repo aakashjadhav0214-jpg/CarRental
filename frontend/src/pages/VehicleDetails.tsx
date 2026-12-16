@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
-import { DEFAULT_VEHICLES } from '../data/defaultVehicles';
+import { DEFAULT_VEHICLES, getVehicleKmLimit, getVehicleExtraKmCharge } from '../data/defaultVehicles';
 
 const formatForDatetimeLocal = (val: string | null, daysOffset = 1, hour = 10): string => {
   if (val) {
@@ -413,7 +413,7 @@ export const VehicleDetails = () => {
                     </p>
                   </div>
                   <div className="text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 text-xs font-bold self-start sm:self-auto">
-                    {vehicle.km_limit || (vehicle.category === 'Mopeds/Scooters' ? 150 : vehicle.category === 'Bikes' ? 200 : 300)} km / 24 hr included
+                    {getVehicleKmLimit(vehicle.category, vehicle.km_limit)} km / 24 hr included
                   </div>
                 </div>
 
@@ -423,7 +423,7 @@ export const VehicleDetails = () => {
                     <span className="text-[11px] font-bold uppercase text-slate-400 block mb-1">Seating</span>
                     <div className="flex items-center gap-2 font-extrabold text-slate-800">
                       <Users size={16} className="text-emerald-600" />
-                      <span>{vehicle.seats} Passengers</span>
+                      <span>{vehicle.seats} {vehicle.category === 'Cars' ? 'Passengers' : 'Seats'}</span>
                     </div>
                   </div>
 
@@ -460,7 +460,7 @@ export const VehicleDetails = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 font-semibold">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                      <span>{vehicle.km_limit || (vehicle.category === 'Mopeds/Scooters' ? 150 : vehicle.category === 'Bikes' ? 200 : 300)} km limit included (₹{vehicle.extra_km_charge || (vehicle.category === 'Mopeds/Scooters' ? 5 : vehicle.category === 'Bikes' ? 8 : 10)}/km extra)</span>
+                      <span>{getVehicleKmLimit(vehicle.category, vehicle.km_limit)} km limit included (₹{getVehicleExtraKmCharge(vehicle.category, vehicle.extra_km_charge)}/km extra)</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
@@ -514,7 +514,7 @@ export const VehicleDetails = () => {
                 </div>
                 <div className="space-y-1">
                   <b className="text-slate-800 block">Extra Kilometer Rate:</b>
-                  <p>Driven beyond allowance is charged at ₹{vehicle.extra_km_charge || (vehicle.category === 'Mopeds/Scooters' ? 5 : vehicle.category === 'Bikes' ? 8 : 10)}/km at handover.</p>
+                  <p>Driven beyond allowance is charged at ₹{getVehicleExtraKmCharge(vehicle.category, vehicle.extra_km_charge)}/km at handover.</p>
                 </div>
               </div>
             </div>

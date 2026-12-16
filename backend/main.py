@@ -18,12 +18,15 @@ def auto_migrate():
             "ALTER TABLE bookings ADD COLUMN balance_due FLOAT DEFAULT 0.0",
             "ALTER TABLE vehicles ADD COLUMN extra_km_charge FLOAT DEFAULT 10.0",
             "ALTER TABLE vehicles ADD COLUMN km_limit INT DEFAULT 300",
+            "UPDATE vehicles SET km_limit = 150 WHERE category IN ('Bikes', 'Mopeds/Scooters')",
+            "UPDATE vehicles SET extra_km_charge = 8.0 WHERE category = 'Bikes' AND (extra_km_charge IS NULL OR extra_km_charge = 10.0)",
+            "UPDATE vehicles SET extra_km_charge = 5.0 WHERE category = 'Mopeds/Scooters' AND (extra_km_charge IS NULL OR extra_km_charge = 10.0)",
         ]:
             try:
                 conn.execute(text(stmt))
                 conn.commit()
             except Exception:
-                pass
+                conn.rollback()
 
 auto_migrate()
 

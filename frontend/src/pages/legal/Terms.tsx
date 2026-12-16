@@ -43,7 +43,7 @@ export const Terms = () => {
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900">2. Kilometer Allowance & Over-limit Charges</h2>
               <p>
-                All self-drive vehicles include a standard daily allowance of <b>300 kilometers per 24-hour rental day</b>. Additional kilometers driven beyond this limit will be charged at a flat rate of ₹12/km (Bikes/Hatchbacks) and ₹15/km (Sedans/SUVs).
+                All self-drive vehicles include a standard daily allowance of <b>300 kilometers per 24-hour rental day for cars, and 150 kilometers per 24-hour rental day for two-wheelers (bikes and mopeds/scooters)</b>. Additional kilometers driven beyond this limit will be charged at the designated rate specified for the vehicle category.
               </p>
             </section>
 

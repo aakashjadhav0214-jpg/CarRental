@@ -24,12 +24,12 @@ def auto_migrate():
             conn.execute(text("ALTER TABLE bookings ADD COLUMN advance_paid FLOAT DEFAULT 0.0"))
             conn.commit()
         except Exception:
-            pass
+            conn.rollback()
         try:
             conn.execute(text("ALTER TABLE bookings ADD COLUMN balance_due FLOAT DEFAULT 0.0"))
             conn.commit()
         except Exception:
-            pass
+            conn.rollback()
 
 auto_migrate()
 
@@ -251,6 +251,8 @@ def auto_seed_vehicles():
                     "features": "Liquid Cooled Engine, Dual Channel ABS, Perimeter Frame, Gear Position Indicator",
                     "daily_price": 1500,
                     "security_deposit": 1500,
+                    "km_limit": 150,
+                    "extra_km_charge": 8.0,
                     "image": "/uploads/ns.webp"
                 },
                 {
@@ -268,6 +270,8 @@ def auto_seed_vehicles():
                     "features": "Long Travel Suspension, Spoke Wheels, Bluetooth Navigation, Rally Ergonomics",
                     "daily_price": 1500,
                     "security_deposit": 1500,
+                    "km_limit": 150,
+                    "extra_km_charge": 8.0,
                     "image": "/uploads/xpulse.jpg"
                 },
                 {
@@ -285,6 +289,8 @@ def auto_seed_vehicles():
                     "features": "eSP Engine Tech, Telescopic Suspension, External Fuel Fill, Engine Start/Stop",
                     "daily_price": 800,
                     "security_deposit": 1000,
+                    "km_limit": 150,
+                    "extra_km_charge": 5.0,
                     "image": "/uploads/activa.webp"
                 },
                 {
@@ -302,6 +308,8 @@ def auto_seed_vehicles():
                     "features": "Front Fuel Fill, 33L Storage, Semi-Digital Speedometer, USB Mobile Charger",
                     "daily_price": 800,
                     "security_deposit": 1000,
+                    "km_limit": 150,
+                    "extra_km_charge": 5.0,
                     "image": "/uploads/jupiter.jpg"
                 },
                 {
@@ -319,6 +327,8 @@ def auto_seed_vehicles():
                     "features": "Retro Chrome Mirrors, Bluetooth Digital Cluster, LED Headlamp, Front Pocket",
                     "daily_price": 800,
                     "security_deposit": 1000,
+                    "km_limit": 150,
+                    "extra_km_charge": 5.0,
                     "image": "/uploads/access.jpg"
                 },
                 {
@@ -336,6 +346,8 @@ def auto_seed_vehicles():
                     "features": "Sporty Body Graphics, LED Headlamp, Digital Meter, Combi Brake System",
                     "daily_price": 800,
                     "security_deposit": 1000,
+                    "km_limit": 150,
+                    "extra_km_charge": 5.0,
                     "image": "/uploads/dio.jpg"
                 },
                 {
@@ -353,6 +365,8 @@ def auto_seed_vehicles():
                     "features": "Maxi Scooter Footboards, Windscreen, Glovebox with USB, Shutter Key Lock",
                     "daily_price": 800,
                     "security_deposit": 1000,
+                    "km_limit": 150,
+                    "extra_km_charge": 5.0,
                     "image": "/uploads/burgman.jpg"
                 }
             ]
@@ -370,6 +384,18 @@ def auto_seed_vehicles():
         db.close()
 
 try:
+    from sqlalchemy import text
+    with engine.connect() as conn:
+        for stmt in [
+            "UPDATE vehicles SET km_limit = 150 WHERE category IN ('Bikes', 'Mopeds/Scooters')",
+            "UPDATE vehicles SET extra_km_charge = 8.0 WHERE category = 'Bikes' AND (extra_km_charge IS NULL OR extra_km_charge = 10.0)",
+            "UPDATE vehicles SET extra_km_charge = 5.0 WHERE category = 'Mopeds/Scooters' AND (extra_km_charge IS NULL OR extra_km_charge = 10.0)",
+        ]:
+            try:
+                conn.execute(text(stmt))
+                conn.commit()
+            except Exception:
+                pass
     create_initial_admin()
     auto_seed_vehicles()
 except Exception as err:

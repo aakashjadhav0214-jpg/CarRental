@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { Search, Users, Fuel, Gauge, Check, Filter, X, Calendar, ShieldCheck, MapPin } from 'lucide-react';
 import api from '../api/axios';
-import { DEFAULT_VEHICLES } from '../data/defaultVehicles';
+import { DEFAULT_VEHICLES, getVehicleKmLimit, getVehicleExtraKmCharge } from '../data/defaultVehicles';
 
 export const Vehicles = () => {
   const [searchParams] = useSearchParams();
@@ -356,10 +356,10 @@ export const Vehicles = () => {
                             </div>
                             <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/80">
                               <ShieldCheck size={14} className="text-emerald-600" />
-                              <span>{vehicle.km_limit || (vehicle.category === 'Mopeds/Scooters' ? 150 : vehicle.category === 'Bikes' ? 200 : 300)} km/day free</span>
+                              <span>{getVehicleKmLimit(vehicle.category, vehicle.km_limit)} km/day free</span>
                             </div>
                             <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-2.5 py-1.5 rounded-lg border border-emerald-200">
-                              <span>₹{vehicle.extra_km_charge || (vehicle.category === 'Mopeds/Scooters' ? 5 : vehicle.category === 'Bikes' ? 8 : 10)}/km extra</span>
+                              <span>₹{getVehicleExtraKmCharge(vehicle.category, vehicle.extra_km_charge)}/km extra</span>
                             </div>
                             {vehicle.category === 'Cars' && (
                               <div className="flex items-center gap-1.5 bg-amber-50 text-amber-900 px-2.5 py-1.5 rounded-lg border border-amber-200 font-bold">
